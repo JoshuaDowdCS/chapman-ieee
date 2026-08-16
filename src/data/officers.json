@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Joshua",
+    "role": "President",
+    "photo": "/images/officers/alex.png",
+    "major": "Computer Science"
+  },
+  {
+    "name": "Chandrika",
+    "role": "Social Media Manager",
+    "photo": "/images/officers/haley.png",
+    "major": "Computer Science"
+  },
+  {
+    "name": "Noel",
+    "role": "Event Director",
+    "photo": "/images/officers/shane.png",
+    "major": "Electrical Engineering"
+  },
+  {
+    "name": "Kai",
+    "role": "Meeting Director",
+    "photo": "/images/officers/harvey.png",
+    "major": "Computer Engineering"
+  },
+  {
+    "name": "Nate",
+    "role": "Treasurer",
+    "photo": "/images/officers/harvey-alt.png",
+    "major": "Computer Science / Economics"
+  },
+  {
+    "name": "Jacqueline",
+    "role": "Secretary",
+    "photo": "/images/officers/leah.png",
+    "major": "Data Science"
+  }
+]

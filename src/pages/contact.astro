@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import site from '../data/site.json';
+
+function brandFor(label: string) {
+  const key = label.toLowerCase();
+  if (key.includes('instagram')) return 'instagram';
+  if (key.includes('discord')) return 'discord';
+  if (key.includes('linkedin')) return 'linkedin';
+  if (key.includes('fowler') || key.includes('chapman') || key.includes('panther')) return 'chapman';
+  if (key.includes('ieee')) return 'ieee';
+  return 'default';
+}
+
+const connections = [
+  {
+    label: 'Branch email',
+    description: site.email,
+    url: `mailto:${site.email}`,
+    brand: 'default',
+    external: false,
+  },
+  ...site.socials.map((social) => ({
+    label: social.label,
+    url: social.url,
+    brand: brandFor(social.label),
+    external: true,
+  })),
+];
+---
+
+<BaseLayout
+  title="Connect"
+  description="Reach the Chapman IEEE Student Branch."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Get in touch</p>
+      <h1>Connect</h1>
+      <p class="lead">
+        Questions about joining, events, conferences, or Rocket Ride? Send a note to the branch.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <h2>Ways to connect</h2>
+        <ul class="link-list">
+          {
+            connections.map((connection) => (
+              <li>
+                <a
+                  href={connection.url}
+                  data-brand={connection.brand}
+                  target={connection.external ? '_blank' : undefined}
+                  rel={connection.external ? 'noopener noreferrer' : undefined}
+                >
+                  {connection.label}
+                  {connection.description && <span>{connection.description}</span>}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2>Send a message</h2>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 3rem;
+  }
+
+  .contact-grid h2 {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-grid :global(.link-list a:not(:has(span))) {
+    justify-content: flex-start;
+  }
+
+  @media (max-width: 800px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

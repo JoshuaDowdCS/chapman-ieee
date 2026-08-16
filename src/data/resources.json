@@ -1,0 +1,27 @@
+[
+  {
+    "label": "Panther Connect",
+    "description": "Join Chapman IEEE on campus through Panther Connect.",
+    "url": "https://pantherconnect.chapman.edu/feeds?type=club&type_id=35456&tab=about"
+  },
+  {
+    "label": "Become an IEEE Member",
+    "description": "Student membership is $16/year — unlock hackathons, networking opportunities, career resources, and more.",
+    "url": "https://www.ieee.org/membership-catalog/productdetail/showProductDetailPage.html?product=MEMIEEE500"
+  },
+  {
+    "label": "Email us",
+    "description": "Questions about joining, events, or partnerships? Write ieee@chapman.edu.",
+    "url": "https://mail.google.com/mail/?view=cm&fs=1&to=ieee@chapman.edu"
+  },
+  {
+    "label": "LinkedIn",
+    "description": "Follow Chapman IEEE for news, events, and opportunities.",
+    "url": "https://www.linkedin.com/company/113454336/"
+  },
+  {
+    "label": "Instagram",
+    "description": "Follow Chapman IEEE for updates and event photos.",
+    "url": "https://www.instagram.com/chapmanieee/"
+  }
+]

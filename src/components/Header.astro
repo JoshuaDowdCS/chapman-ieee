@@ -1,0 +1,222 @@
+---
+import site from '../data/site.json';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const links = [
+  { href: '/officers', label: 'Officers' },
+  { href: '/events', label: 'Events' },
+  { href: '/conferences', label: 'Conferences' },
+  { href: '/rocket-ride', label: 'Rocket Ride' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/contact', label: 'Connect' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/">
+      <img
+        class="brand__mark"
+        src="/images/logo.svg"
+        alt=""
+        width="169"
+        height="175"
+      />
+      <span class="brand__text">
+        <strong>Chapman IEEE</strong>
+        <span>Student Branch</span>
+      </span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-nav-toggle
+    >
+      <span class="sr-only">Menu</span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" data-site-nav>
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--primary header-cta" href={site.joinUrl}>Join</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--header-h);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--ieee-navy);
+  }
+
+  .brand__mark {
+    width: 3rem;
+    height: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: blur(0.25px) drop-shadow(0 1px 2px rgba(0, 40, 85, 0.12));
+  }
+
+  .brand__text {
+    display: grid;
+    line-height: 1.15;
+  }
+
+  .brand__text strong {
+    font-size: 1rem;
+  }
+
+  .brand__text span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a:not(.btn) {
+    display: inline-block;
+    padding: 0.45rem 0.55rem;
+    color: var(--ieee-navy);
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+
+  .site-nav a:not(.btn):hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--ieee-blue);
+  }
+
+  .header-cta {
+    padding: 0.65rem 1rem;
+    font-size: 0.72rem;
+  }
+
+  .nav-toggle {
+    display: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .nav-toggle span:not(.sr-only) {
+    display: block;
+    width: 1rem;
+    height: 2px;
+    margin: 0.28rem auto;
+    background: var(--ieee-navy);
+  }
+
+  @media (max-width: 960px) {
+    .nav-toggle {
+      display: inline-block;
+    }
+
+    .site-nav {
+      position: absolute;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem 1.25rem;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .site-nav.is-open {
+      display: flex;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .site-nav a:not(.btn) {
+      padding: 0.75rem 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    .header-cta {
+      width: fit-content;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('[data-site-nav]');
+
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>

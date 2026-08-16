@@ -1,0 +1,30 @@
+{
+  "name": "Chapman University IEEE Student Branch",
+  "shortName": "Chapman IEEE",
+  "description": "Chapman University’s IEEE Student Branch — a home base for students of every major to grow skills, connect with industry, and build community.",
+  "tagline": "Fostering academic, personal, and professional growth through hands-on experiences that connect campus and industry.",
+  "email": "ieee@chapman.edu",
+  "joinUrl": "https://pantherconnect.chapman.edu/feeds?type=club&type_id=35456&tab=about",
+  "formspreeEndpoint": "https://formspree.io/f/YOUR_FORM_ID",
+  "socials": [
+    { "label": "PantherConnect", "url": "https://pantherconnect.chapman.edu/feeds?type=club&type_id=35456" },
+    { "label": "Instagram", "url": "https://www.instagram.com/chapmanieee/" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/company/113454336" }
+  ],
+  "home": {
+    "headline": "Where Chapman students connect, build, and lead.",
+    "supporting": "A student community for technical growth, professional networking, and hands-on experiences — open to every major across campus and beyond.",
+    "about": "Chapman IEEE is the IEEE Student Branch at Chapman University. Open to students of every major and career interest, we host workshops, campus events, conference opportunities, and industry partnerships that help students grow together."
+  },
+  "rocketRide": {
+    "title": "Rocket Ride Partnership",
+    "headline": "Industry partnership for Chapman students.",
+    "summary": "Rocket Ride is Chapman IEEE’s company partnership program — connecting students with real-world projects, mentorship, and career pathways through a focused collaboration with our industry partner.",
+    "body": [
+      "Through the Rocket Ride partnership, student branch members get exposure to applied challenges, professional mentorship, and opportunities to contribute to work that sits at the intersection of campus learning and industry practice.",
+      "Whether you are exploring tech, design, business, research, or any other path, the program is designed to help you build experience, confidence, and a stronger network."
+    ],
+    "ctaLabel": "Express interest",
+    "ctaUrl": "/contact"
+  }
+}

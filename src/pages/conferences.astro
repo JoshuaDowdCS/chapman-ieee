@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventList from '../components/EventList.astro';
+
+const conferences = await getCollection('conferences');
+const upcoming = conferences
+  .filter((event) => event.data.upcoming)
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())
+  .map((event) => event.data);
+const past = conferences
+  .filter((event) => !event.data.upcoming)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((event) => event.data);
+---
+
+<BaseLayout
+  title="Conferences"
+  description="Past and upcoming conferences for Chapman IEEE members."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Beyond campus</p>
+      <h1>Conferences</h1>
+      <p class="lead">
+        Track regional and national IEEE conference opportunities separately from on-campus branch
+        events.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Upcoming</h2>
+      <EventList items={upcoming} emptyMessage="No upcoming conferences listed yet." />
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <h2>Past conferences</h2>
+      <EventList items={past} emptyMessage="Past conference notes will appear here." />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,222 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+
+const events = await getCollection('events');
+const conferences = await getCollection('conferences');
+
+const nextEvent = events
+  .filter((event) => event.data.upcoming)
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())[0];
+
+const nextConference = conferences
+  .filter((event) => event.data.upcoming)
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())[0];
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function formatTime(time: string) {
+  const [hours, minutes] = time.split(':').map(Number);
+  if (Number.isNaN(hours) || Number.isNaN(minutes)) return time;
+  const date = new Date();
+  date.setHours(hours, minutes, 0, 0);
+  return date.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+---
+
+<BaseLayout>
+  <section class="home-hero">
+    <div class="container home-hero__grid">
+      <div class="home-hero__copy">
+        <p class="brand-signal animate-in">{site.shortName}</p>
+        <h1 class="animate-in-delay">{site.home.headline}</h1>
+        <p class="lead animate-in-delay-2">{site.home.supporting}</p>
+        <div class="btn-row animate-in-delay-2">
+          <a class="btn btn--primary" href="/resources">Get involved</a>
+          {
+            nextEvent && (
+              <a class="btn btn--ghost" href="/events">
+                Next event
+              </a>
+            )
+          }
+        </div>
+      </div>
+      <div class="home-hero__visual animate-in-delay" data-parallax>
+        <img src="/images/logo.svg" alt="IEEE at Chapman logo" width="694" height="720" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-block">
+      <p class="eyebrow">About the branch</p>
+      <h2>A professional community for Chapman students.</h2>
+      <p class="lead">{site.home.about}</p>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container home-spotlight">
+      <div>
+        <p class="eyebrow">On campus</p>
+        <h2>Next event</h2>
+        {
+          nextEvent ? (
+            <>
+              <p class="list-item__meta">
+                {formatDate(nextEvent.data.date)} · {formatTime(nextEvent.data.time)} ·{' '}
+                {nextEvent.data.location}
+              </p>
+              <h3>{nextEvent.data.title}</h3>
+              <p>{nextEvent.data.summary}</p>
+              <a class="btn btn--ghost" href="/events">
+                All campus events
+              </a>
+            </>
+          ) : (
+            <p class="lead">Upcoming campus events will appear here.</p>
+          )
+        }
+      </div>
+      <div>
+        <p class="eyebrow">Beyond campus</p>
+        <h2>Next conference</h2>
+        {
+          nextConference ? (
+            <>
+              <p class="list-item__meta">
+                {formatDate(nextConference.data.date)} · {formatTime(nextConference.data.time)} ·{' '}
+                {nextConference.data.location}
+              </p>
+              <h3>{nextConference.data.title}</h3>
+              <p>{nextConference.data.summary}</p>
+              <a class="btn btn--ghost" href="/conferences">
+                All conferences
+              </a>
+            </>
+          ) : (
+            <p class="lead">Upcoming conferences will appear here.</p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-hero {
+    position: relative;
+    min-height: calc(100vh - var(--header-h));
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 45% 40% at 12% 78%, rgba(0, 98, 155, 0.1), transparent 55%),
+      linear-gradient(165deg, #eef7fc 0%, #ffffff 48%, #f7fbfe 100%);
+  }
+
+  .home-hero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 4rem 0 5rem;
+  }
+
+  .brand-signal {
+    margin: 0 0 1rem;
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: var(--ieee-navy);
+  }
+
+  .home-hero h1 {
+    font-size: clamp(1.6rem, 3vw, 2.35rem);
+    font-weight: 600;
+    max-width: 18ch;
+    color: var(--ieee-blue);
+    margin-bottom: 1rem;
+  }
+
+  .home-hero__visual {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 28rem);
+  }
+
+  .home-hero__visual img {
+    width: 100%;
+    height: auto;
+    filter:
+      blur(0.4px)
+      drop-shadow(0 14px 30px rgba(0, 40, 85, 0.12));
+    transition: transform 0.4s ease;
+  }
+
+  .about-block h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    max-width: 16ch;
+  }
+
+  .home-spotlight {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .home-spotlight h2 {
+    font-size: 1.8rem;
+  }
+
+  .home-spotlight h3 {
+    font-size: 1.35rem;
+  }
+
+  .home-spotlight .btn {
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 900px) {
+    .home-hero__grid,
+    .home-spotlight {
+      grid-template-columns: 1fr;
+    }
+
+    .home-hero__visual {
+      justify-self: center;
+      order: -1;
+      width: min(100%, 22rem);
+    }
+
+    .brand-signal {
+      font-size: clamp(2.2rem, 12vw, 3.4rem);
+    }
+  }
+</style>
+
+<script>
+  const visual = document.querySelector('[data-parallax]');
+  if (visual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        const offset = Math.min(window.scrollY * 0.08, 36);
+        (visual as HTMLElement).style.transform = `translateY(${offset}px)`;
+      },
+      { passive: true },
+    );
+  }
+</script>

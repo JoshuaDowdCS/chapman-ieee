@@ -1,0 +1,613 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Update site" description="Private content editor for Chapman IEEE officers.">
+  <section class="admin">
+    <div class="container">
+      <p class="eyebrow">Private</p>
+      <h1>Update site</h1>
+      <p class="lead">
+        Edit officers, campus events, and conferences. This page is not linked in the main nav.
+      </p>
+
+      <div id="admin-status" class="admin-status" hidden></div>
+
+      <div id="login-panel" class="panel">
+        <h2>Sign in</h2>
+        <form id="login-form" class="stack">
+          <label>
+            <span>Admin password</span>
+            <input type="password" name="password" autocomplete="current-password" required />
+          </label>
+          <button class="btn btn--primary" type="submit">Unlock editor</button>
+        </form>
+        <p class="hint">
+          Set <code>SITE_ADMIN_PASSWORD</code> in <code>.env</code> locally, or in Vercel env vars in
+          production.
+        </p>
+      </div>
+
+      <div id="editor-panel" hidden>
+        <div class="admin-toolbar">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab is-active" data-tab="officers">Officers</button>
+            <button type="button" class="tab" data-tab="events">Events</button>
+            <button type="button" class="tab" data-tab="conferences">Conferences</button>
+          </div>
+          <button type="button" class="btn btn--ghost" id="logout-btn">Sign out</button>
+        </div>
+
+        <section class="panel tab-panel" data-panel="officers">
+          <div class="panel-head">
+            <h2>Officers</h2>
+            <button type="button" class="btn btn--ghost" id="add-officer">Add officer</button>
+          </div>
+          <div id="officers-list" class="stack"></div>
+          <button type="button" class="btn btn--primary" id="save-officers">Save officers</button>
+        </section>
+
+        <section class="panel tab-panel" data-panel="events" hidden>
+          <div class="panel-head">
+            <h2>Campus events</h2>
+            <button type="button" class="btn btn--ghost" id="add-event">Add event</button>
+          </div>
+          <div id="events-list" class="stack"></div>
+        </section>
+
+        <section class="panel tab-panel" data-panel="conferences" hidden>
+          <div class="panel-head">
+            <h2>Conferences</h2>
+            <button type="button" class="btn btn--ghost" id="add-conference">Add conference</button>
+          </div>
+          <div id="conferences-list" class="stack"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  /* Global so JS-rendered cards inherit styles (Astro scoping skips dynamic DOM). */
+  .admin {
+    padding: 3.5rem 0 5rem;
+  }
+
+  .admin .admin-status {
+    margin: 1rem 0 1.25rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    background: var(--ieee-ice);
+    color: var(--ieee-navy);
+    font-weight: 600;
+  }
+
+  .admin .admin-status.is-error {
+    background: #fde8e8;
+    color: #8a1f1f;
+  }
+
+  .admin .panel {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+  }
+
+  .admin .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .admin .panel-head h2 {
+    margin: 0;
+  }
+
+  .admin .stack {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .admin .hint {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .admin .panel > .hint {
+    margin-top: 1rem;
+  }
+
+  .admin .admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    flex-wrap: wrap;
+  }
+
+  .admin .tabs {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .admin .tab {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--ieee-navy);
+    border-radius: var(--radius);
+    padding: 0.55rem 0.9rem;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .admin .tab.is-active {
+    background: var(--ieee-blue);
+    border-color: var(--ieee-blue);
+    color: white;
+  }
+
+  .admin .card {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--ieee-mist);
+  }
+
+  .admin .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .admin .card-grid--meta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .admin label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--ieee-navy);
+    font-size: 0.92rem;
+  }
+
+  .admin input,
+  .admin textarea,
+  .admin select {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font: inherit;
+    background: white;
+    color: var(--text);
+  }
+
+  .admin input:focus,
+  .admin textarea:focus,
+  .admin select:focus {
+    outline: 2px solid var(--ieee-sky);
+    outline-offset: 1px;
+  }
+
+  .admin textarea {
+    min-height: 4.5rem;
+    resize: vertical;
+  }
+
+  .admin .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .admin .photo-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .admin .photo-row img {
+    width: 64px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 3px;
+    background: white;
+  }
+
+  @media (max-width: 900px) {
+    .admin .card-grid--meta {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .admin .card-grid,
+    .admin .card-grid--meta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  type Officer = {
+    name: string;
+    role: string;
+    photo: string;
+    major: string;
+  };
+
+  type Entry = {
+    id: string;
+    title: string;
+    date: string;
+    time: string;
+    location: string;
+    summary: string;
+    upcoming: boolean;
+  };
+
+  const loginPanel = document.getElementById('login-panel')!;
+  const editorPanel = document.getElementById('editor-panel')!;
+  const statusEl = document.getElementById('admin-status')!;
+  const officersList = document.getElementById('officers-list')!;
+  const eventsList = document.getElementById('events-list')!;
+  const conferencesList = document.getElementById('conferences-list')!;
+
+  let officers: Officer[] = [];
+  let events: Entry[] = [];
+  let conferences: Entry[] = [];
+
+  function setStatus(message: string, isError = false) {
+    statusEl.hidden = !message;
+    statusEl.textContent = message;
+    statusEl.classList.toggle('is-error', isError);
+  }
+
+  async function api(url: string, init: RequestInit = {}) {
+    const response = await fetch(url, {
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(init.headers || {}),
+      },
+      ...init,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.error || `Request failed (${response.status})`);
+    }
+    return data;
+  }
+
+  const TAB_KEY = 'chapman-ieee-admin-tab';
+  const VALID_TABS = new Set(['officers', 'events', 'conferences']);
+
+  function setActiveTab(name: string) {
+    if (!VALID_TABS.has(name)) name = 'officers';
+    sessionStorage.setItem(TAB_KEY, name);
+    document.querySelectorAll('.tab').forEach((el) => {
+      el.classList.toggle('is-active', (el as HTMLElement).dataset.tab === name);
+    });
+    document.querySelectorAll('.tab-panel').forEach((panel) => {
+      (panel as HTMLElement).hidden = (panel as HTMLElement).dataset.panel !== name;
+    });
+  }
+
+  function restoreActiveTab() {
+    setActiveTab(sessionStorage.getItem(TAB_KEY) || 'officers');
+  }
+
+  function showEditor(show: boolean) {
+    loginPanel.hidden = show;
+    editorPanel.hidden = !show;
+    if (show) restoreActiveTab();
+  }
+
+  function officerCard(officer: Officer, index: number) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="photo-row">
+        <img src="${officer.photo || '/favicon.svg'}" alt="" data-photo-preview />
+        <label>
+          <span>Photo path or upload</span>
+          <input type="text" data-field="photo" value="${escapeAttr(officer.photo)}" />
+          <input type="file" accept="image/*" data-photo-file />
+        </label>
+      </div>
+      <div class="card-grid">
+        <label><span>Name</span><input data-field="name" value="${escapeAttr(officer.name)}" /></label>
+        <label><span>Role</span><input data-field="role" value="${escapeAttr(officer.role)}" /></label>
+        <label><span>Major</span><input data-field="major" value="${escapeAttr(officer.major)}" /></label>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn btn--ghost" data-remove>Remove</button>
+      </div>
+    `;
+
+    card.querySelectorAll('[data-field]').forEach((input) => {
+      input.addEventListener('input', () => {
+        const field = (input as HTMLElement).dataset.field as keyof Officer;
+        officers[index][field] = (input as HTMLInputElement | HTMLTextAreaElement).value;
+        if (field === 'photo') {
+          const img = card.querySelector('[data-photo-preview]') as HTMLImageElement;
+          img.src = officers[index].photo || '/favicon.svg';
+        }
+      });
+    });
+
+    card.querySelector('[data-remove]')?.addEventListener('click', () => {
+      officers.splice(index, 1);
+      renderOfficers();
+    });
+
+    card.querySelector('[data-photo-file]')?.addEventListener('change', async (event) => {
+      const file = (event.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      try {
+        setStatus('Uploading photo…');
+        const dataBase64 = await fileToBase64(file);
+        const result = await api('/api/admin/officers', {
+          method: 'POST',
+          body: JSON.stringify({ filename: file.name, dataBase64 }),
+        });
+        officers[index].photo = result.photo;
+        renderOfficers();
+        setStatus(`Photo uploaded: ${result.photo}`);
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : 'Upload failed', true);
+      }
+    });
+
+    return card;
+  }
+
+  function entryCard(entry: Entry, collection: 'events' | 'conferences', index: number) {
+    const list = collection === 'events' ? events : conferences;
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <label>
+        <span>Title</span>
+        <input data-field="title" value="${escapeAttr(entry.title)}" />
+      </label>
+      <div class="card-grid card-grid--meta">
+        <label><span>Date</span><input type="date" data-field="date" value="${escapeAttr(entry.date)}" /></label>
+        <label><span>Start time</span><input type="time" data-field="time" value="${escapeAttr(entry.time)}" required /></label>
+        <label><span>Location</span><input data-field="location" value="${escapeAttr(entry.location)}" /></label>
+        <label>
+          <span>Status</span>
+          <select data-field="upcoming">
+            <option value="true" ${entry.upcoming ? 'selected' : ''}>Upcoming</option>
+            <option value="false" ${!entry.upcoming ? 'selected' : ''}>Past</option>
+          </select>
+        </label>
+      </div>
+      <label><span>Summary</span><textarea data-field="summary">${escapeHtml(entry.summary)}</textarea></label>
+      <p class="hint">ID: <code>${escapeHtml(entry.id || '(new)')}</code></p>
+      <div class="card-actions">
+        <button type="button" class="btn btn--primary" data-save>Save</button>
+        <button type="button" class="btn btn--ghost" data-remove>Delete</button>
+      </div>
+    `;
+
+    const readFields = () => {
+      const title = (card.querySelector('[data-field="title"]') as HTMLInputElement).value.trim();
+      const date = (card.querySelector('[data-field="date"]') as HTMLInputElement).value;
+      const time = (card.querySelector('[data-field="time"]') as HTMLInputElement).value;
+      const location = (card.querySelector('[data-field="location"]') as HTMLInputElement).value.trim();
+      const summary = (card.querySelector('[data-field="summary"]') as HTMLTextAreaElement).value.trim();
+      const upcoming =
+        (card.querySelector('[data-field="upcoming"]') as HTMLSelectElement).value === 'true';
+      return { ...entry, title, date, time, location, summary, upcoming };
+    };
+
+    card.querySelector('[data-save]')?.addEventListener('click', async () => {
+      try {
+        const payload = readFields();
+        setStatus(`Saving ${collection.slice(0, -1)}…`);
+        const result = await api(`/api/admin/entries?collection=${collection}`, {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        list[index] = result.entry;
+        renderEntries(collection);
+        setStatus(`Saved “${result.entry.title}”. On Vercel, the site redeploys after the Git commit.`);
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : 'Save failed', true);
+      }
+    });
+
+    card.querySelector('[data-remove]')?.addEventListener('click', async () => {
+      const current = readFields();
+      if (!current.id) {
+        list.splice(index, 1);
+        renderEntries(collection);
+        return;
+      }
+      if (!confirm(`Delete “${current.title}”?`)) return;
+      try {
+        setStatus('Deleting…');
+        await api(`/api/admin/entries?collection=${collection}&id=${encodeURIComponent(current.id)}`, {
+          method: 'DELETE',
+        });
+        list.splice(index, 1);
+        renderEntries(collection);
+        setStatus('Deleted.');
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : 'Delete failed', true);
+      }
+    });
+
+    return card;
+  }
+
+  function renderOfficers() {
+    officersList.innerHTML = '';
+    officers.forEach((officer, index) => {
+      officersList.appendChild(officerCard(officer, index));
+    });
+  }
+
+  function renderEntries(collection: 'events' | 'conferences') {
+    const target = collection === 'events' ? eventsList : conferencesList;
+    const list = collection === 'events' ? events : conferences;
+    target.innerHTML = '';
+    list.forEach((entry, index) => {
+      target.appendChild(entryCard(entry, collection, index));
+    });
+  }
+
+  async function loadAll() {
+    const [officerData, eventData, conferenceData] = await Promise.all([
+      api('/api/admin/officers'),
+      api('/api/admin/entries?collection=events'),
+      api('/api/admin/entries?collection=conferences'),
+    ]);
+    officers = officerData.officers;
+    events = eventData.entries;
+    conferences = conferenceData.entries;
+    renderOfficers();
+    renderEntries('events');
+    renderEntries('conferences');
+  }
+
+  function escapeHtml(value: string) {
+    return value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;');
+  }
+
+  function escapeAttr(value: string) {
+    return escapeHtml(value).replaceAll('"', '&quot;');
+  }
+
+  function fileToBase64(file: File) {
+    return new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        const base64 = result.split(',')[1];
+        if (!base64) reject(new Error('Could not read file'));
+        else resolve(base64);
+      };
+      reader.onerror = () => reject(new Error('Could not read file'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById('login-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.target as HTMLFormElement;
+    const password = new FormData(form).get('password');
+    try {
+      setStatus('Signing in…');
+      const result = await api('/api/admin/session', {
+        method: 'POST',
+        body: JSON.stringify({ password }),
+      });
+      showEditor(true);
+      await loadAll();
+      setStatus(`Signed in. Storage: ${result.storage}.`);
+    } catch (error) {
+      showEditor(false);
+      setStatus(error instanceof Error ? error.message : 'Login failed', true);
+    }
+  });
+
+  document.getElementById('logout-btn')?.addEventListener('click', async () => {
+    await api('/api/admin/session', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'logout' }),
+    });
+    showEditor(false);
+    setStatus('Signed out.');
+  });
+
+  document.getElementById('add-officer')?.addEventListener('click', () => {
+    officers.push({
+      name: '',
+      role: '',
+      photo: '/images/officers/placeholder.svg',
+      major: '',
+    });
+    renderOfficers();
+  });
+
+  document.getElementById('save-officers')?.addEventListener('click', async () => {
+    try {
+      setStatus('Saving officers…');
+      await api('/api/admin/officers', {
+        method: 'PUT',
+        body: JSON.stringify({ officers }),
+      });
+      setStatus('Officers saved. On Vercel, wait for redeploy to see public page updates.');
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Save failed', true);
+    }
+  });
+
+  document.getElementById('add-event')?.addEventListener('click', () => {
+    events.unshift({
+      id: '',
+      title: '',
+      date: new Date().toISOString().slice(0, 10),
+      time: '18:00',
+      location: '',
+      summary: '',
+      upcoming: true,
+    });
+    renderEntries('events');
+  });
+
+  document.getElementById('add-conference')?.addEventListener('click', () => {
+    conferences.unshift({
+      id: '',
+      title: '',
+      date: new Date().toISOString().slice(0, 10),
+      time: '09:00',
+      location: '',
+      summary: '',
+      upcoming: true,
+    });
+    renderEntries('conferences');
+  });
+
+  document.querySelectorAll('.tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      setActiveTab((tab as HTMLElement).dataset.tab || 'officers');
+    });
+  });
+
+  api('/api/admin/session')
+    .then(async (data) => {
+      if (!data.configured) {
+        setStatus('Set SITE_ADMIN_PASSWORD before using the editor.', true);
+        return;
+      }
+      if (data.authenticated) {
+        showEditor(true);
+        await loadAll();
+        setStatus(`Signed in. Storage: ${data.storage}.`);
+      }
+    })
+    .catch((error) => {
+      setStatus(error instanceof Error ? error.message : 'Could not reach admin API', true);
+    });
+</script>

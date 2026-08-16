@@ -1,0 +1,159 @@
+---
+interface Props {
+  name: string;
+  role: string;
+  photo: string;
+  major: string;
+  side: 'left' | 'right';
+  glow?: string;
+}
+
+const { name, role, photo, major, side, glow = '#6ec1e4' } = Astro.props;
+---
+
+<article class:list={['officer', `officer--${side}`]} style={`--pair-accent:${glow}`}>
+  <div class="officer__figure" aria-hidden="true">
+    <img src={photo} alt="" width="256" height="256" loading="lazy" />
+  </div>
+
+  <div class="officer__copy">
+    <h2 class="officer__name">{name}</h2>
+    <p class="officer__role">{role}</p>
+    <p class="officer__major">{major}</p>
+  </div>
+</article>
+
+<style>
+  .officer {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 100%;
+    isolation: isolate;
+  }
+
+  .officer--left {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    justify-items: start;
+  }
+
+  .officer--right {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    justify-items: end;
+  }
+
+  .officer--right .officer__figure {
+    order: 2;
+  }
+
+  .officer--right .officer__copy {
+    order: 1;
+    text-align: right;
+    justify-items: end;
+  }
+
+  .officer__figure {
+    position: relative;
+    z-index: 1;
+    width: clamp(9rem, 18vw, 14rem);
+    height: clamp(9rem, 18vw, 14rem);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .officer--left .officer__figure {
+    margin-left: clamp(0.5rem, 3vw, 2rem);
+  }
+
+  .officer--right .officer__figure {
+    margin-right: clamp(0.5rem, 3vw, 2rem);
+  }
+
+  .officer__figure img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 12px 24px rgba(0, 40, 85, 0.18));
+    transition: transform 0.45s ease;
+  }
+
+  .officer:hover .officer__figure img {
+    transform: translateY(-6px);
+  }
+
+  .officer__copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem clamp(0.75rem, 3vw, 2.5rem);
+    max-width: 20rem;
+  }
+
+  .officer__name {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    color: #141414;
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    text-align: inherit;
+  }
+
+  .officer__role {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    font-weight: 500;
+    color: #5c5c5c;
+  }
+
+  .officer__major {
+    margin: 0;
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    line-height: 1.4;
+    color: #7a7a7a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .officer:hover .officer__figure img {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .officer--left,
+    .officer--right {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      gap: 0.5rem;
+      padding: 1.5rem 0;
+    }
+
+    .officer--right .officer__figure,
+    .officer--left .officer__figure {
+      order: 1;
+      margin: 0;
+      width: clamp(8rem, 42vw, 12rem);
+      height: clamp(8rem, 42vw, 12rem);
+      justify-items: center;
+    }
+
+    .officer--right .officer__copy,
+    .officer--left .officer__copy {
+      order: 2;
+      justify-items: center;
+      text-align: center;
+      max-width: 22rem;
+    }
+  }
+</style>

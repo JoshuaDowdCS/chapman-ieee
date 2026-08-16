@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OfficerCard from '../components/OfficerCard.astro';
+import officers from '../data/officers.json';
+
+const pairs = [];
+for (let i = 0; i < officers.length; i += 2) {
+  pairs.push({
+    left: officers[i],
+    right: officers[i + 1] ?? null,
+  });
+}
+
+const glowPalette = ['#6ec1e4', '#9fd0e8', '#b9dff0', '#7eb8d4', '#a8d4e8', '#5bb8d9'];
+---
+
+<BaseLayout title="Officers" description="Leadership of the Chapman IEEE Student Branch.">
+  <section class="officers-page">
+    <div class="officers-page__wash" aria-hidden="true"></div>
+
+    <div class="container officers-page__intro">
+      <p class="eyebrow">Leadership</p>
+      <h1>Officers</h1>
+      <p class="lead">Meet the people building Chapman IEEE.</p>
+    </div>
+
+    <div class="officers-pairs">
+      {
+        pairs.map((pair, pairIndex) => (
+          <section
+            class="officer-pair"
+            style={`--pair-accent: ${glowPalette[pairIndex % glowPalette.length]}`}
+          >
+            <div class="officer-pair__frame">
+              <OfficerCard
+                name={pair.left.name}
+                role={pair.left.role}
+                photo={pair.left.photo}
+                major={pair.left.major}
+                side="left"
+                glow={glowPalette[(pairIndex * 2) % glowPalette.length]}
+              />
+              {pair.right ? (
+                <OfficerCard
+                  name={pair.right.name}
+                  role={pair.right.role}
+                  photo={pair.right.photo}
+                  major={pair.right.major}
+                  side="right"
+                  glow={glowPalette[(pairIndex * 2 + 1) % glowPalette.length]}
+                />
+              ) : (
+                <div class="officer-pair__spacer" aria-hidden="true" />
+              )}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .officers-page {
+    position: relative;
+    overflow: clip;
+    padding: 3rem 0 4rem;
+    background: #f6f1ea;
+  }
+
+  .officers-page__wash {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 45% 30% at 0% 20%, rgba(110, 193, 228, 0.22), transparent 60%),
+      radial-gradient(ellipse 45% 30% at 100% 55%, rgba(0, 98, 155, 0.1), transparent 60%),
+      radial-gradient(ellipse 40% 25% at 50% 100%, rgba(240, 196, 25, 0.08), transparent 60%);
+    pointer-events: none;
+  }
+
+  .officers-page__intro {
+    position: relative;
+    z-index: 1;
+  }
+
+  .officers-page__intro h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 5rem);
+    letter-spacing: -0.05em;
+    line-height: 0.92;
+    color: #171717;
+  }
+
+  .officers-page__intro .lead {
+    color: #5a5a5a;
+  }
+
+  .officers-pairs {
+    position: relative;
+    z-index: 1;
+  }
+
+  .officer-pair {
+    position: relative;
+    min-height: 0;
+    display: grid;
+    align-items: stretch;
+    padding: 1.75rem 0;
+    border-bottom: 0;
+  }
+
+  .officer-pair__frame {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, 1100px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2rem;
+    align-items: center;
+    min-height: 0;
+    padding-inline: 0;
+  }
+
+  .officer-pair__spacer {
+    min-height: 0;
+  }
+
+  @media (max-width: 900px) {
+    .officer-pair {
+      min-height: 0;
+    }
+
+    .officer-pair__frame {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

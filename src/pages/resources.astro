@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import resources from '../data/resources.json';
+
+function brandFor(label: string) {
+  const key = label.toLowerCase();
+  if (key.includes('instagram')) return 'instagram';
+  if (key.includes('discord')) return 'discord';
+  if (key.includes('linkedin')) return 'linkedin';
+  if (key.includes('email') || key.includes('mail')) return 'email';
+  if (key.includes('fowler') || key.includes('chapman') || key.includes('panther')) return 'chapman';
+  if (key.includes('ieee')) return 'ieee';
+  return 'default';
+}
+---
+
+<BaseLayout
+  title="Resources"
+  description="Join IEEE, follow Chapman IEEE, and find useful links for students."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Get connected</p>
+      <h1>Resources</h1>
+      <p class="lead">
+        Membership, community channels, and useful links for Chapman IEEE members and visitors.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="link-list">
+        {
+          resources.map((resource) => (
+            <li>
+              <a
+                href={resource.url}
+                data-brand={brandFor(resource.label)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {resource.label}
+                <span>{resource.description}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

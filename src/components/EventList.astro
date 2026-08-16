@@ -1,0 +1,53 @@
+---
+interface Item {
+  title: string;
+  date: Date;
+  time: string;
+  location: string;
+  summary: string;
+}
+
+interface Props {
+  items: Item[];
+  emptyMessage?: string;
+}
+
+const { items, emptyMessage = 'Nothing listed yet. Check back soon.' } = Astro.props;
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function formatTime(time: string) {
+  const [hours, minutes] = time.split(':').map(Number);
+  if (Number.isNaN(hours) || Number.isNaN(minutes)) return time;
+  const date = new Date();
+  date.setHours(hours, minutes, 0, 0);
+  return date.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+---
+
+{
+  items.length === 0 ? (
+    <p class="lead">{emptyMessage}</p>
+  ) : (
+    <div class="list-stack">
+      {items.map((item) => (
+        <article class="list-item">
+          <p class="list-item__meta">
+            {formatDate(item.date)} · {formatTime(item.time)} · {item.location}
+          </p>
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+        </article>
+      ))}
+    </div>
+  )
+}

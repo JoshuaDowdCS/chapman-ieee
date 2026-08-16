@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventList from '../components/EventList.astro';
+
+const events = await getCollection('events');
+const upcoming = events
+  .filter((event) => event.data.upcoming)
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())
+  .map((event) => event.data);
+const past = events
+  .filter((event) => !event.data.upcoming)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((event) => event.data);
+---
+
+<BaseLayout
+  title="Events"
+  description="On-campus meetings, workshops, and socials from Chapman IEEE."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">On campus</p>
+      <h1>Events</h1>
+      <p class="lead">
+        Workshops, socials, and technical nights hosted by the student branch. Conference travel
+        lives on a separate page.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Upcoming</h2>
+      <EventList items={upcoming} emptyMessage="No upcoming campus events yet." />
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <h2>Past highlights</h2>
+      <EventList items={past} emptyMessage="Past events will show up here." />
+    </div>
+  </section>
+</BaseLayout>

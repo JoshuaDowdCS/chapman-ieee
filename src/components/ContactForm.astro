@@ -1,0 +1,66 @@
+---
+import site from '../data/site.json';
+---
+
+<form class="contact-form" action={site.formspreeEndpoint} method="POST">
+  <input type="hidden" name="_subject" value="Chapman IEEE website inquiry" />
+  <label>
+    <span>Name</span>
+    <input type="text" name="name" required autocomplete="name" />
+  </label>
+  <label>
+    <span>Email</span>
+    <input type="email" name="email" required autocomplete="email" />
+  </label>
+  <label>
+    <span>Message</span>
+    <textarea name="message" rows="6" required></textarea>
+  </label>
+  <button class="btn btn--primary" type="submit">Send message</button>
+  <p class="form-note">
+    Messages go to <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</form>
+
+<style>
+  .contact-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--ieee-navy);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--text);
+    background: white;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: 2px solid var(--ieee-sky);
+    outline-offset: 1px;
+    border-color: var(--ieee-blue);
+  }
+
+  .form-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  code {
+    font-size: 0.85em;
+  }
+</style>

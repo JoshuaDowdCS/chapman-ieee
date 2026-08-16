@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+
+const { rocketRide } = site;
+---
+
+<BaseLayout
+  title="Rocket Ride"
+  description="Chapman IEEE’s Rocket Ride company partnership program."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Partnership program</p>
+      <h1>{rocketRide.headline}</h1>
+      <p class="lead">{rocketRide.summary}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={rocketRide.ctaUrl}>{rocketRide.ctaLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container rocket-body">
+      <p class="eyebrow">{rocketRide.title}</p>
+      {
+        rocketRide.body.map((paragraph) => (
+          <p class="lead">{paragraph}</p>
+        ))
+      }
+      <div class="btn-row">
+        <a class="btn btn--primary" href={rocketRide.ctaUrl}>{rocketRide.ctaLabel}</a>
+        <a class="btn btn--ghost" href="/resources">Member resources</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rocket-body {
+    max-width: 44rem;
+  }
+
+  .rocket-body .lead {
+    max-width: none;
+  }
+
+  .btn-row {
+    margin-top: 1.5rem;
+  }
+</style>
