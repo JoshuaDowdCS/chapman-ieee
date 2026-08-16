@@ -37,6 +37,7 @@ function isActive(href: string) {
     <button
       class="nav-toggle"
       type="button"
+      aria-label="Open menu"
       aria-expanded="false"
       aria-controls="site-nav"
       data-nav-toggle
@@ -46,7 +47,7 @@ function isActive(href: string) {
       <span aria-hidden="true"></span>
     </button>
 
-    <nav class="site-nav" id="site-nav" data-site-nav>
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav>
       <ul>
         {
           links.map((link) => (
@@ -218,5 +219,6 @@ function isActive(href: string) {
   toggle?.addEventListener('click', () => {
     const open = nav?.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
 </script>
