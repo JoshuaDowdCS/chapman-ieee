@@ -45,6 +45,14 @@ export async function POST({ request }: { request: Request }) {
     return Response.json({ error: 'time must be HH:mm (24-hour)' }, { status: 400 });
   }
 
+  const endDate = body.endDate?.trim() || undefined;
+  if (endDate && endDate < body.date) {
+    return Response.json({ error: 'endDate must be on or after date' }, { status: 400 });
+  }
+  if (collection === 'events' && endDate) {
+    return Response.json({ error: 'Campus events cannot have an endDate' }, { status: 400 });
+  }
+
   const id = body.id?.trim() || slugify(body.title);
   if (!id) {
     return Response.json({ error: 'Could not create a slug from the title' }, { status: 400 });
@@ -54,9 +62,11 @@ export async function POST({ request }: { request: Request }) {
     id,
     title: body.title.trim(),
     date: body.date,
+    ...(endDate ? { endDate } : {}),
     time,
     location: body.location.trim(),
     summary: body.summary.trim(),
+    food: body.food?.trim() || '',
     upcoming: body.upcoming !== false,
   };
 

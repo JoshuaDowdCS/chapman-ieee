@@ -255,9 +255,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     id: string;
     title: string;
     date: string;
+    endDate?: string;
     time: string;
     location: string;
     summary: string;
+    food: string;
     upcoming: boolean;
   };
 
@@ -379,6 +381,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   function entryCard(entry: Entry, collection: 'events' | 'conferences', index: number) {
     const list = collection === 'events' ? events : conferences;
+    const foodField =
+      collection === 'events'
+        ? `<label><span>What food we'll be having</span><input data-field="food" value="${escapeAttr(entry.food || '')}" placeholder="e.g. Pizza, ice cream" /></label>`
+        : '';
+    const endDateField =
+      collection === 'conferences'
+        ? `<label><span>End date (optional)</span><input type="date" data-field="endDate" value="${escapeAttr(entry.endDate || '')}" /></label>`
+        : '';
     const card = document.createElement('article');
     card.className = 'card';
     card.innerHTML = `
@@ -387,7 +397,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <input data-field="title" value="${escapeAttr(entry.title)}" />
       </label>
       <div class="card-grid card-grid--meta">
-        <label><span>Date</span><input type="date" data-field="date" value="${escapeAttr(entry.date)}" /></label>
+        <label><span>${collection === 'conferences' ? 'Start date' : 'Date'}</span><input type="date" data-field="date" value="${escapeAttr(entry.date)}" /></label>
+        ${endDateField}
         <label><span>Start time</span><input type="time" data-field="time" value="${escapeAttr(entry.time)}" required /></label>
         <label><span>Location</span><input data-field="location" value="${escapeAttr(entry.location)}" /></label>
         <label>
@@ -399,7 +410,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </label>
       </div>
       <label><span>Summary</span><textarea data-field="summary">${escapeHtml(entry.summary)}</textarea></label>
-      <p class="hint">ID: <code>${escapeHtml(entry.id || '(new)')}</code></p>
+      ${foodField}
+      <p class="hint">ID: <code>${escapeHtml(entry.id || '(new)')}</code>${
+        collection === 'conferences'
+          ? ' · Leave end date blank for a single-day conference.'
+          : ''
+      }</p>
       <div class="card-actions">
         <button type="button" class="btn btn--primary" data-save>Save</button>
         <button type="button" class="btn btn--ghost" data-remove>Delete</button>
@@ -409,12 +425,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     const readFields = () => {
       const title = (card.querySelector('[data-field="title"]') as HTMLInputElement).value.trim();
       const date = (card.querySelector('[data-field="date"]') as HTMLInputElement).value;
+      const endDateInput = card.querySelector('[data-field="endDate"]') as HTMLInputElement | null;
+      const endDate = endDateInput?.value || undefined;
       const time = (card.querySelector('[data-field="time"]') as HTMLInputElement).value;
       const location = (card.querySelector('[data-field="location"]') as HTMLInputElement).value.trim();
       const summary = (card.querySelector('[data-field="summary"]') as HTMLTextAreaElement).value.trim();
+      const foodInput = card.querySelector('[data-field="food"]') as HTMLInputElement | null;
+      const food = foodInput?.value.trim() || '';
       const upcoming =
         (card.querySelector('[data-field="upcoming"]') as HTMLSelectElement).value === 'true';
-      return { ...entry, title, date, time, location, summary, upcoming };
+      return {
+        ...entry,
+        title,
+        date,
+        ...(endDate ? { endDate } : { endDate: undefined }),
+        time,
+        location,
+        summary,
+        food,
+        upcoming,
+      };
     };
 
     card.querySelector('[data-save]')?.addEventListener('click', async () => {
@@ -571,6 +601,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       time: '18:00',
       location: '',
       summary: '',
+      food: '',
       upcoming: true,
     });
     renderEntries('events');
@@ -581,9 +612,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       id: '',
       title: '',
       date: new Date().toISOString().slice(0, 10),
+      endDate: '',
       time: '09:00',
       location: '',
       summary: '',
+      food: '',
       upcoming: true,
     });
     renderEntries('conferences');

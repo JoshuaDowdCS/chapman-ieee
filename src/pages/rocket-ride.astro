@@ -12,7 +12,7 @@ const { rocketRide } = site;
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Partnership program</p>
-      <h1>{rocketRide.headline}</h1>
+      <h1 class="rocket-title" set:html={rocketRide.headline.replace(/\n/g, '<br />')} />
       <p class="lead">{rocketRide.summary}</p>
       <div class="btn-row">
         <a class="btn btn--primary" href={rocketRide.ctaUrl}>{rocketRide.ctaLabel}</a>
@@ -21,7 +21,7 @@ const { rocketRide } = site;
   </section>
 
   <section class="section">
-    <div class="container rocket-body">
+    <div class="container">
       <p class="eyebrow">{rocketRide.title}</p>
       {
         rocketRide.body.map((paragraph) => (
@@ -37,11 +37,7 @@ const { rocketRide } = site;
 </BaseLayout>
 
 <style>
-  .rocket-body {
-    max-width: 44rem;
-  }
-
-  .rocket-body .lead {
+  .rocket-title {
     max-width: none;
   }
 

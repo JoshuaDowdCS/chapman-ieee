@@ -9,9 +9,12 @@ export type ContentEntry = {
   id: string;
   title: string;
   date: string;
+  /** Inclusive last day for multi-day conferences; omit for single-day. */
+  endDate?: string;
   time: string;
   location: string;
   summary: string;
+  food: string;
   upcoming: boolean;
 };
 
@@ -30,12 +33,15 @@ export function toFrontmatterMarkdown(entry: Omit<ContentEntry, 'id'>) {
   const title = JSON.stringify(entry.title);
   const location = JSON.stringify(entry.location);
   const summary = JSON.stringify(entry.summary);
+  const food = JSON.stringify(entry.food || '');
+  const endDateLine = entry.endDate ? `endDate: ${entry.endDate}\n` : '';
   return `---
 title: ${title}
 date: ${entry.date}
-time: "${entry.time}"
+${endDateLine}time: "${entry.time}"
 location: ${location}
 summary: ${summary}
+food: ${food}
 upcoming: ${entry.upcoming ? 'true' : 'false'}
 ---
 `;
@@ -66,9 +72,11 @@ export function parseFrontmatterMarkdown(id: string, raw: string): ContentEntry 
     id,
     title: data.title || id,
     date: data.date || '',
+    ...(data.endDate ? { endDate: data.endDate } : {}),
     time: data.time || '',
     location: data.location || '',
     summary: data.summary || '',
+    food: data.food || '',
     upcoming: data.upcoming !== 'false',
   };
 }

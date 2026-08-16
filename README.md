@@ -36,7 +36,7 @@ npm run preview
 
 Use this to create/edit **events**, **conferences**, and **officers** (including photo upload) without hand-editing files.
 
-1. Visit `/update-site` (bookmark it — it is not linked in the header).
+1. Visit `/update-site` (bookmark it. It is not linked in the header).
 2. Sign in with `SITE_ADMIN_PASSWORD`.
 3. Edit and save.
 
@@ -63,7 +63,7 @@ On Vercel, add the same values under **Project → Settings → Environment Vari
 
 ### Security notes
 
-- The URL is obscure, but **password-protected** — still share the password only with trusted officers.
+- The URL is obscure, but **password-protected**. Still share the password only with trusted officers.
 - Change `SITE_ADMIN_PASSWORD` from the default before going live.
 - Admin APIs require a signed-in session cookie.
 
@@ -87,6 +87,20 @@ date: 2026-10-03
 time: "18:00"
 location: "Engineering Makerspace"
 summary: "One or two sentences."
+upcoming: true
+---
+```
+
+Conferences may also set an inclusive `endDate` for multi-day events (omit it for a single day):
+
+```md
+---
+title: "Region 6 Conference"
+date: 2026-04-10
+endDate: 2026-04-12
+time: "09:00"
+location: "San Jose, CA"
+summary: "Annual IEEE Region 6 gathering."
 upcoming: true
 ---
 ```

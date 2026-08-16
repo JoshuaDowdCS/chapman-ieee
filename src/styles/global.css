@@ -3,8 +3,9 @@
   --ieee-blue-dark: #004a75;
   --ieee-navy: #002855;
   --ieee-sky: #6ec1e4;
-  --ieee-ice: #e8f4fb;
-  --ieee-mist: #f4f9fc;
+  --ieee-ice: #f7f7f7;
+  --ieee-mist: #f5f5f5;
+  --cream: #f6f1ea;
   --white: #ffffff;
   --text: #1a2b3c;
   --text-muted: #5a6b7c;
@@ -33,7 +34,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--text);
-  background: var(--white);
+  background: var(--cream);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -76,8 +77,7 @@ p {
 }
 
 .section--mist {
-  background:
-    linear-gradient(180deg, var(--ieee-mist) 0%, var(--white) 100%);
+  background: var(--cream);
 }
 
 .eyebrow {
@@ -151,10 +151,7 @@ p {
 
 .page-hero {
   padding: 5rem 0 3rem;
-  background:
-    radial-gradient(ellipse 80% 60% at 85% 20%, rgba(110, 193, 228, 0.28), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(0, 98, 155, 0.08), transparent 50%),
-    linear-gradient(180deg, var(--ieee-ice) 0%, var(--white) 100%);
+  background: var(--cream);
 }
 
 .page-hero h1 {
@@ -195,6 +192,28 @@ p {
 .list-item p {
   margin: 0;
   color: var(--text-muted);
+}
+
+.food-box {
+  margin-top: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--ieee-sky) 12%, white);
+}
+
+.food-box__label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ieee-blue);
+}
+
+.food-box__value {
+  margin: 0.25rem 0 0;
+  color: var(--ieee-navy) !important;
+  font-weight: 600;
 }
 
 .link-list {

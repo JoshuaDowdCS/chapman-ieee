@@ -69,9 +69,8 @@ function isActive(href: string) {
     top: 0;
     z-index: 40;
     height: var(--header-h);
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    background: #0a0a0a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .site-header__inner {
@@ -87,7 +86,7 @@ function isActive(href: string) {
     align-items: center;
     gap: 0.7rem;
     text-decoration: none;
-    color: var(--ieee-navy);
+    color: #f5f5f5;
   }
 
   .brand__mark {
@@ -95,7 +94,6 @@ function isActive(href: string) {
     height: auto;
     flex-shrink: 0;
     object-fit: contain;
-    filter: blur(0.25px) drop-shadow(0 1px 2px rgba(0, 40, 85, 0.12));
   }
 
   .brand__text {
@@ -112,7 +110,7 @@ function isActive(href: string) {
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: rgba(245, 245, 245, 0.55);
   }
 
   .site-nav {
@@ -133,7 +131,7 @@ function isActive(href: string) {
   .site-nav a:not(.btn) {
     display: inline-block;
     padding: 0.45rem 0.55rem;
-    color: var(--ieee-navy);
+    color: rgba(245, 245, 245, 0.78);
     text-decoration: none;
     font-size: 0.72rem;
     font-weight: 700;
@@ -144,7 +142,7 @@ function isActive(href: string) {
 
   .site-nav a:not(.btn):hover,
   .site-nav a[aria-current='page'] {
-    color: var(--ieee-blue);
+    color: #ffffff;
   }
 
   .header-cta {
@@ -156,9 +154,9 @@ function isActive(href: string) {
     display: none;
     width: 2.5rem;
     height: 2.5rem;
-    border: 1px solid var(--border);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: var(--radius);
-    background: white;
+    background: transparent;
     padding: 0;
     cursor: pointer;
   }
@@ -168,7 +166,7 @@ function isActive(href: string) {
     width: 1rem;
     height: 2px;
     margin: 0.28rem auto;
-    background: var(--ieee-navy);
+    background: #f5f5f5;
   }
 
   @media (max-width: 960px) {
@@ -186,9 +184,9 @@ function isActive(href: string) {
       align-items: stretch;
       gap: 0.75rem;
       padding: 1rem 1.25rem 1.25rem;
-      background: white;
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-soft);
+      background: #0a0a0a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
     .site-nav.is-open {

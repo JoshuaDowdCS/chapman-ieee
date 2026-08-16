@@ -5,13 +5,12 @@ interface Props {
   photo: string;
   major: string;
   side: 'left' | 'right';
-  glow?: string;
 }
 
-const { name, role, photo, major, side, glow = '#6ec1e4' } = Astro.props;
+const { name, role, photo, major, side } = Astro.props;
 ---
 
-<article class:list={['officer', `officer--${side}`]} style={`--pair-accent:${glow}`}>
+<article class:list={['officer', `officer--${side}`]}>
   <div class="officer__figure" aria-hidden="true">
     <img src={photo} alt="" width="256" height="256" loading="lazy" />
   </div>
