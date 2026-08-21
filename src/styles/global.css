@@ -53,6 +53,31 @@ a:hover {
   color: var(--ieee-blue-dark);
 }
 
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid var(--ieee-sky);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius);
+  background: var(--ieee-navy);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  color: var(--white);
+  transform: translateY(0);
+}
+
 h1,
 h2,
 h3,
